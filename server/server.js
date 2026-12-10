@@ -120,12 +120,13 @@ app.use(helmet({
     directives: {
       defaultSrc: ["'self'"],
       // Google (encart « Avis clients Google ») : seulement si le compte Merchant est configuré.
-      scriptSrc:  ["'self'", "'unsafe-inline'", "https://esm.sh", ...(GOOGLE_MERCHANT_ID ? ["https://apis.google.com", "https://*.gstatic.com"] : [])],
+      // Google Tag Manager / Google Analytics (GTM-TZXTJQJ2) : chargé seulement après accord, voir public/js/gtm-consent.js.
+      scriptSrc:  ["'self'", "'unsafe-inline'", "https://esm.sh", "https://www.googletagmanager.com", ...(GOOGLE_MERCHANT_ID ? ["https://apis.google.com", "https://*.gstatic.com"] : [])],
       ...(GOOGLE_MERCHANT_ID ? { frameSrc: ["'self'", "https://www.google.com", "https://apis.google.com"] } : {}),
       styleSrc:   ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc:    ["'self'", "https://fonts.gstatic.com"],
-      imgSrc:     ["'self'", "data:", "blob:", ...(GOOGLE_MERCHANT_ID ? ["https://www.google.com", "https://*.gstatic.com"] : [])],
-      connectSrc: ["'self'", "https://*.supabase.co", "wss://*.supabase.co", ...(GOOGLE_MERCHANT_ID ? ["https://apis.google.com", "https://content.googleapis.com", "https://www.google.com"] : [])],
+      imgSrc:     ["'self'", "data:", "blob:", "https://www.googletagmanager.com", "https://*.google-analytics.com", ...(GOOGLE_MERCHANT_ID ? ["https://www.google.com", "https://*.gstatic.com"] : [])],
+      connectSrc: ["'self'", "https://*.supabase.co", "wss://*.supabase.co", "https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", ...(GOOGLE_MERCHANT_ID ? ["https://apis.google.com", "https://content.googleapis.com", "https://www.google.com"] : [])],
       frameAncestors: ["'none'"],
       baseUri:    ["'self'"],
       formAction: ["'self'"],
