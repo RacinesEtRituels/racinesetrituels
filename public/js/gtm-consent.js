@@ -39,8 +39,9 @@
     if (!analytics) { clearGaCookies(); return; }
     if (loaded) return;
     loaded = true;
-    // Démarrage standard de GTM : sans l'événement gtm.js, les déclencheurs « Initialisation »
-    // et « Toutes les pages » ne partent pas.
+    // GTM-TZXTJQJ2 est une « balise Google » (flux GA4 G-8H9MP7C33C) servie par gtm.js : elle démarre sur
+    // gtag('js') (extrait fourni par Google). L'événement gtm.js sert si des balises GTM classiques y sont ajoutées.
+    gtag('js', new Date());
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
