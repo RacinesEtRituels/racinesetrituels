@@ -133,7 +133,7 @@
           '<div style="' + rowStyle + '">' +
             '<label for="rr-ck-analytics" style="' + labelStyle + ';cursor:pointer">' +
               'Mesure d\'audience' +
-              '<span style="' + descStyle + '">Comprendre comment le site est utilisé. Non activés actuellement.</span>' +
+              '<span style="' + descStyle + '">Google Analytics : pages vues et parcours sur le site, pour l\'améliorer.</span>' +
             '</label>' +
             toggle('rr-ck-analytics', !!current.analytics, false) +
           '</div>' +
