@@ -13,14 +13,22 @@
 
   /* ── Storage ──────────────────────────────────────────── */
 
+  // Choix valable 6 mois (recommandation CNIL). Version 2 = choix fait depuis l'ajout de Google Analytics
+  // (10/12/2026) : un choix plus ancien ne vaut plus, le bandeau est reproposé.
+  var VERSION = 2, MAX_AGE_MS = 183 * 24 * 3600 * 1000;
   function readConsent() {
-    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); }
-    catch (e) { return null; }
+    var c;
+    try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+    if (!c || (c.version || 1) < VERSION) return null;
+    var t = Date.parse(c.date || '');
+    if (!t || Date.now() - t > MAX_AGE_MS) return null;
+    return c;
   }
 
   function writeConsent(prefs) {
     try {
       localStorage.setItem(KEY, JSON.stringify({
+        version: VERSION,
         necessary: true,
         analytics: !!prefs.analytics,
         marketing: !!prefs.marketing,
@@ -246,6 +254,8 @@
 
   window.RRResetCookieConsent = function () {
     try { localStorage.removeItem(KEY); } catch (e) {}
+    // En attendant le nouveau choix : plus rien de Google (gtm-consent.js écoute rr:consent).
+    try { window.dispatchEvent(new CustomEvent('rr:consent', { detail: { analytics: false, marketing: false } })); } catch (e) {}
     var panel = el('rr-ck-panel');
     if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
     var bar = el('rr-ck-bar');
