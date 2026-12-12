@@ -121,6 +121,8 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       // Google (encart « Avis clients Google ») : seulement si le compte Merchant est configuré.
       // Google Tag Manager / Google Analytics (GTM-TZXTJQJ2) : chargé seulement après accord, voir public/js/gtm-consent.js.
+      // esm.sh : plus utilisé depuis le 12/12/2026 (Supabase servi par /public/vendor). Gardé quelques jours pour les
+      // navigateurs qui ont encore l'ancien public/js/supabase.js en cache (1 h) : à retirer à partir du 19/12/2026.
       scriptSrc:  ["'self'", "'unsafe-inline'", "https://esm.sh", "https://www.googletagmanager.com", ...(GOOGLE_MERCHANT_ID ? ["https://apis.google.com", "https://*.gstatic.com"] : [])],
       ...(GOOGLE_MERCHANT_ID ? { frameSrc: ["'self'", "https://www.google.com", "https://apis.google.com"] } : {}),
       styleSrc:   ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],

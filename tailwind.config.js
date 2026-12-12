@@ -9,7 +9,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#e64c19',
+        primary: '#c64115',
+        'primary-light': '#f28c66', // orange lisible sur fond sombre (pied de page) // #e64c19 assombri le 12/12/2026 : contraste ≥ 4,5:1 sur fond clair (texte et boutons blancs)
         accent: '#e2725b',
         'background-light': '#f8f6f6',
         'background-dark': '#211511',

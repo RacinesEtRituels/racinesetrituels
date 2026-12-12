@@ -7,7 +7,7 @@ tailwind.config = {
     extend: {
       colors: {
         // Primary colors (used by most pages)
-        primary: "#e64c19",
+        primary: "#c64115",
         accent: "#e2725b",
         "background-light": "#f8f6f6",
         "background-dark": "#211511",

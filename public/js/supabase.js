@@ -1,4 +1,5 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+// Bibliothèque servie par le site (version figée), plus par esm.sh : voir public/vendor/LISEZMOI.md
+import { createClient } from "/public/vendor/supabase-js-2.120.0.js";
 
 // config.js (script sync non-module) s'exécute avant tous les modules → window.__ENV__ est disponible
 const env = window.__ENV__ || {};

@@ -96,24 +96,24 @@
       (dark ? 'color:#f3f4f6' : 'color:#1b110e');
 
     var descStyle = 'display:block;font-size:0.75rem;font-weight:400;margin-top:2px;' +
-      (dark ? 'color:#6b7280' : 'color:#9ca3af');
+      (dark ? 'color:#9ca3af' : 'color:#6b7280');
 
     var btnSaveStyle = [
       'margin-top:16px', 'width:100%', 'padding:11px 20px',
-      'background:#e64c19', 'color:#fff',
-      'border:2px solid #e64c19', 'border-radius:6px',
+      'background:#c64115', 'color:#fff',
+      'border:2px solid #c64115', 'border-radius:6px',
       'font-size:0.88rem', 'font-weight:700', "font-family:inherit",
       'cursor:pointer',
     ].join(';');
 
     var footStyle = 'font-size:0.72rem;text-align:center;margin:10px 0 0;' +
-      (dark ? 'color:#6b7280' : 'color:#9ca3af');
+      (dark ? 'color:#9ca3af' : 'color:#6b7280');
 
     function toggle(id, checked, disabled) {
       return '<input type="checkbox" id="' + id + '"' +
         (checked ? ' checked' : '') +
         (disabled ? ' disabled' : '') +
-        ' style="width:18px;height:18px;accent-color:#e64c19;flex-shrink:0;margin-top:2px;' +
+        ' style="width:18px;height:18px;accent-color:#c64115;flex-shrink:0;margin-top:2px;' +
         'cursor:' + (disabled ? 'not-allowed;opacity:.4' : 'pointer') + '">';
     }
 
@@ -156,7 +156,7 @@
 
           '<button id="rr-ck-save" style="' + btnSaveStyle + '">Enregistrer mes choix</button>' +
           '<p style="' + footStyle + '">' +
-            '<a href="/cookies.html" style="color:#e64c19;text-decoration:underline">Politique des cookies</a>' +
+            '<a href="/cookies.html" style="color:' + (dark ? '#f28c66' : '#c64115') + ';text-decoration:underline">Politique des cookies</a>' +
           '</p>' +
         '</div>' +
       '</div>';
@@ -204,13 +204,13 @@
     var bBase = [
       'padding:9px 15px', 'border-radius:6px',
       'font-size:0.8rem', 'font-weight:700', "font-family:inherit",
-      'cursor:pointer', 'border:2px solid #e64c19', 'white-space:nowrap',
+      'cursor:pointer', 'border:2px solid #c64115', 'white-space:nowrap',
     ].join(';');
 
-    var bAccept = bBase + ';background:#e64c19;color:#fff';
-    var bRefuse = bBase + ';background:' + (dark ? 'transparent' : '#fff') + ';color:#e64c19';
+    var bAccept = bBase + ';background:#c64115;color:#fff';
+    var bRefuse = bBase + ';background:' + (dark ? 'transparent' : '#fff') + ';color:' + (dark ? '#f28c66' : '#c64115');
     var bCustom = bBase + ';background:' + (dark ? 'transparent' : '#f8f6f6') +
-      ';color:' + (dark ? '#9ca3af' : '#6b7280') +
+      ';color:' + (dark ? '#9ca3af' : '#4b5563') +
       ';border-color:' + (dark ? '#3a2318' : '#e8ddd8');
 
     var bar = document.createElement('div');
@@ -224,7 +224,7 @@
         '<p style="' + textStyle + '">' +
           'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, ' +
           'nous pourrons aussi utiliser des cookies de mesure d\'audience pour améliorer Racines &amp; Rituels.&#32;' +
-          '<a href="/cookies.html" style="color:#e64c19;font-weight:600;text-decoration:underline;white-space:nowrap">En savoir plus</a>' +
+          '<a href="/cookies.html" style="color:' + (dark ? '#f28c66' : '#c64115') + ';font-weight:600;text-decoration:underline;white-space:nowrap">En savoir plus</a>' +
         '</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0">' +
           '<button id="rr-ck-accept" style="' + bAccept + '">Accepter</button>' +
