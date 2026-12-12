@@ -240,3 +240,15 @@ test('journal des emails illisible : aucun envoi à l’aveugle, reprise ensuite
   await t.processor.processOrderSuccess(t.session);
   assert.deepEqual(t.sent, ['order-confirmation', 'order-notification']);
 });
+
+// ── Abonnement : jamais « complété » sans enregistrement ──────────────────────
+
+test('abonnement payé sans identifiant Stripe : erreur renvoyée à Stripe, enregistré à la relivraison', async () => {
+  const t = setup({ session: { mode: 'subscription', subscription: null } });
+  t.tables.products[0].type = 'subscription';
+  await assert.rejects(t.processor.processOrderSuccess(t.session), /abonnement/);
+  assert.equal(t.tables.subscriptions.length, 0);
+  t.wait(10 * 60 * 1000);
+  assert.deepEqual(await t.processor.processOrderSuccess({ ...t.session, subscription: 'sub_1' }), { status: 'completed' });
+  assert.equal(t.tables.subscriptions.length, 1);
+});

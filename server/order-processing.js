@@ -178,20 +178,14 @@ export function createOrderProcessor({
 
   async function persistSubscriptionsForOrder(session, orderId, orderItems, customer) {
     const stripeSubscriptionId = typeof session.subscription === "string" ? session.subscription : null;
+    // Un abonnement payé sans trace dans Supabase est une panne : l'étape échoue et Stripe relivre.
+    // (La commande est déjà liée au client par l'étape « client ».)
     if (!stripeSubscriptionId) {
-      console.warn("⚠️ Session abonnement sans stripe_subscription_id — subscription Core non créée.");
-      return;
+      throw new Error(`Session abonnement ${session.id} sans identifiant d'abonnement Stripe`);
     }
-
     if (!customer) {
-      console.warn("⚠️ Session abonnement sans client résolu — subscription Core non créée.");
-      return;
+      throw new Error(`Session abonnement ${session.id} sans client résolu`);
     }
-
-    await supabase.from("orders").update({
-      customer_id: customer.id,
-      stripe_customer_id: typeof session.customer === "string" ? session.customer : null,
-    }).eq("id", orderId);
 
     for (const item of orderItems.filter((i) => isSubscriptionProduct(i.products))) {
       const product = item.products;

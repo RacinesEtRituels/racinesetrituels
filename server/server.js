@@ -655,7 +655,10 @@ app.post(['/api/admin/affiliates', '/api/affiliates'], requireAffiliateManager, 
       notes: String(req.body.notes || '').trim() || null,
     }).select().single();
     if (error) {
-      await stripe.promotionCodes.update(promotionCode.id, { active: false }).catch(() => {});
+      await stripe.promotionCodes.update(promotionCode.id, { active: false }).catch((deactivateError) => {
+        // Code de réduction actif sans influenceur enregistré : à désactiver à la main dans Stripe.
+        console.error(`❌ [CRITIQUE] Code promo ${promotionCode.id} (${code}) resté actif sans influenceur : ${deactivateError?.message ?? deactivateError}`);
+      });
       throw new Error(error.message);
     }
     res.json({ affiliate });
