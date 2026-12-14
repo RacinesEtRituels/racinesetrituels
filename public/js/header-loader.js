@@ -29,9 +29,24 @@ async function loadHeader() {
 
     // Attach mobile menu toggle if present
     const btn = placeholder.querySelector('#mobileMenuBtn');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        document.body.classList.toggle('nav-open');
+    const menu = placeholder.querySelector('#mobileMenu');
+    if (btn && menu) {
+      const setOpen = (open) => {
+        menu.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      };
+      btn.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
+      // Refermer après un choix, avec Échap, ou en touchant ailleurs sur la page
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || menu.classList.contains('hidden')) return;
+        const focusDansMenu = menu.contains(document.activeElement);
+        setOpen(false);
+        if (focusDansMenu) btn.focus();
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
       });
     }
 

@@ -72,18 +72,44 @@
           <span class="material-symbols-outlined text-base">login</span>Connexion
         </a>
 
-        <a href="/panier.html" class="relative flex items-center hover:text-primary transition">
-          <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
-          <span id="cart-count"
-            class="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center hidden">0</span>
-        </a>
       </div>
 
-      <button id="mobileMenuBtn" class="md:hidden p-2 text-white">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
+      <!-- Panier visible sur toutes les tailles d'écran (avant le 14/12/2026, il était caché sur téléphone) -->
+      <div class="flex items-center gap-2 md:gap-6 md:ml-6">
+        <a href="/panier.html" class="relative flex items-center p-2 md:p-0 hover:text-primary transition" aria-label="Panier">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
+          <span id="cart-count"
+            class="absolute top-0 right-0 md:-top-2 md:-right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center hidden">0</span>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 text-white"
+          aria-label="Ouvrir le menu" aria-controls="mobileMenu" aria-expanded="false">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
 
     </nav>
+
+    <!-- Menu déroulant du téléphone (ouvert par le bouton ☰, géré par header-loader.js) -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-4 py-2 flex flex-col text-base font-medium text-white">
+        <a href="/" class="flex items-center gap-3 py-3 hover:text-primary transition">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>Accueil
+        </a>
+        <a href="/boutique.html" class="flex items-center gap-3 py-3 hover:text-primary transition">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>Produits
+        </a>
+        <a href="/conseil.html" class="flex items-center gap-3 py-3 hover:text-primary transition">
+          <span class="material-symbols-outlined" aria-hidden="true">tips_and_updates</span>Conseils
+        </a>
+        <a href="/notre-histoire.html" class="flex items-center gap-3 py-3 hover:text-primary transition">
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>Notre histoire
+        </a>
+        <a href="/panier.html" class="flex items-center gap-3 py-3 hover:text-primary transition">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>Panier
+        </a>
+      </div>
+    </div>
   </div>
 </header>
 <!-- /site-header --></div>
