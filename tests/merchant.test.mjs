@@ -45,6 +45,7 @@ test('flux Google : prix, stock et échappement', () => {
   assert.match(xml, /RR-KHAMARE-100G[\s\S]*?out_of_stock/);
   assert.ok(!xml.includes('RR-HIBISCUS-BLANC-100G'), 'produit absent de la base : pas dans le flux');
   assert.ok(xml.includes('d&#39;hibiscus'));
+  assert.equal(xml.split('<g:google_product_category>2073</g:google_product_category>').length - 1, 2, 'catégorie Google sur chaque produit');
   assert.ok(!/&(?!amp;|lt;|gt;|quot;|#39;)/.test(xml), 'aucun & non échappé');
 });
 

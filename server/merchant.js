@@ -89,6 +89,8 @@ export function creerLecteurProduits(supabase, { activityId, dureeMs = 60_000, m
   };
 }
 
+// 2073 = Alimentation, boissons et tabac > Boissons > Thé et infusions (taxonomie Google,
+// aussi exigée par le catalogue Snapchat qui lit ce flux).
 const prix = (cents) => `${(cents / 100).toFixed(2)} EUR`;
 
 /** Flux produits Google (RSS 2.0), relu chaque jour par Merchant Center. */
@@ -109,6 +111,7 @@ ${autres.map(a => `      <g:additional_image_link>${a}</g:additional_image_link>
       <g:brand>Racines &amp; Rituels</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>2073</g:google_product_category>
       <g:product_type>${escapeHtml(p.type)}</g:product_type>
       <g:unit_pricing_measure>100g</g:unit_pricing_measure>
       <g:unit_pricing_base_measure>1kg</g:unit_pricing_base_measure>
