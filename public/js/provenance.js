@@ -1,4 +1,4 @@
-// source-tracker.js — Racines & Rituels
+// provenance.js — Racines & Rituels
 // D'où vient le visiteur (Google, ChatGPT, Perplexity…) ? Compté côté serveur, sans
 // identifiant ni stockage sur l'appareil. La source n'est mémorisée (30 jours, pour
 // l'attribuer à une commande) que si le visiteur a accepté la mesure d'audience.

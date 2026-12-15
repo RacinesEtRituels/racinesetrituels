@@ -210,7 +210,12 @@
   <script type="module">
     import { getCart, getTotals, clearCart, normalizeCartIds, isUUID } from '/public/js/cart.js';
     import { BACKEND_URL } from '/public/js/backend-config.js';
-    import { getStoredPromoCode } from '/public/js/affiliate.js';
+    // Chargé sans bloquer la page : si un bloqueur de pub refuse ce fichier, le panier marche quand même
+    // (pas de « await » ici : il retarderait le module après DOMContentLoaded, écouté plus bas)
+    let getStoredPromoCode = () => '';
+    const parrainagePret = import('/public/js/parrainage.js')
+      .then((parrainage) => { parrainage.captureReferralFromUrl(); getStoredPromoCode = parrainage.getStoredPromoCode; })
+      .catch(() => { /* fichier bloqué : pas de code mémorisé */ });
 
     async function renderSummary() {
       const items = await getCart();
@@ -237,6 +242,7 @@
       // Replace local save behavior with Stripe Checkout redirect
       document.getElementById('payBtn').onclick = async (e) => {
         e.preventDefault();
+        await parrainagePret; // le code promo mémorisé doit être lu avant d'envoyer le paiement
         const payErrorEl = document.getElementById('payError');
         payErrorEl.classList.add('hidden');
         payErrorEl.textContent = '';

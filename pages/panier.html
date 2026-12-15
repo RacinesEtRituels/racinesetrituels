@@ -209,7 +209,15 @@
   <script type="module">
     import { getCart, removeFromCart, updateQuantity, clearCart, getTotals, normalizeCartIds, isUUID } from "/public/js/cart.js";
     import { BACKEND_URL } from "/public/js/backend-config.js";
-    import { getStoredPromoCode, storePromoCode, normalizePromoCode } from "/public/js/affiliate.js";
+    // Chargé sans bloquer la page : si un bloqueur de pub refuse ce fichier, le panier marche quand même
+    let getStoredPromoCode = () => "";
+    let storePromoCode = () => {};
+    let normalizePromoCode = (v) => String(v || "").trim().toUpperCase();
+    try {
+      const parrainage = await import("/public/js/parrainage.js");
+      parrainage.captureReferralFromUrl();
+      ({ getStoredPromoCode, storePromoCode, normalizePromoCode } = parrainage);
+    } catch (e) { /* fichier bloqué : pas de code mémorisé, saisie manuelle possible */ }
     const FALLBACK_IMG = "/favicon.png";
 
     const promoInput = document.getElementById("promoCode");

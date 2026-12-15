@@ -1,11 +1,11 @@
 // Simple header loader: fetches components/header.html and injects it into #site-header
-import { captureReferralFromUrl } from '/public/js/affiliate.js';
-import { suivreSource } from '/public/js/source-tracker.js';
-
 // Chargé sur toutes les pages : mémorise un éventuel lien influenceur ?ref=CODE
-captureReferralFromUrl();
 // …et compte les arrivées depuis Google, ChatGPT, etc.
-suivreSource();
+// Imports dynamiques : si un bloqueur de publicité refuse l'un de ces fichiers, le menu
+// et le compteur du panier continuent de marcher (avant le 14/12/2026, « affiliate.js »
+// était bloqué par les bloqueurs de pub et cassait le panier).
+import('/public/js/parrainage.js').then((m) => m.captureReferralFromUrl()).catch(() => {});
+import('/public/js/provenance.js').then((m) => m.suivreSource()).catch(() => {});
 
 async function loadHeader() {
   const placeholder = document.getElementById('site-header');
