@@ -18,6 +18,7 @@ test('Supabase est servi par le site, à une version figée (plus de esm.sh)', (
   const m = read('public/js/supabase.js').match(/from "(\/public\/vendor\/supabase-js-[\d.]+\.js)"/);
   assert.ok(m, 'supabase.js doit importer /public/vendor/supabase-js-X.Y.Z.js');
   assert.ok(existsSync(join(root, m[1])), `${m[1]} manquant`);
+  assert.ok(!read('server/server.js').includes('esm.sh'), 'la CSP ne doit plus autoriser esm.sh');
 });
 
 test('chaque icône utilisée figure dans la police d\'icônes réduite (icon_names)', () => {
